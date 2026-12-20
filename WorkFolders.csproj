@@ -1,9 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup>
-<TargetFramework>net8.0-windows</TargetFramework>
+<TargetFramework>net10.0-windows</TargetFramework>
 <UseWindowsForms>true</UseWindowsForms><OutputType>WinExe</OutputType>
 <ImplicitUsings>enable</ImplicitUsings>
+<Version>1.0.0</Version>
+<Product>Recent Work Folders</Product>
+<ApplicationIcon>WorkClock.ico</ApplicationIcon>
 <AssemblyName>WorkFoldersTray</AssemblyName>
 </PropertyGroup>
 </Project>
+
 

@@ -4,9 +4,21 @@ Jump back to the folders where you recently saved files. One pinned Quick access
 
 The helper runs in the background at sign-in. It keeps five shortcuts by default, with a range of 1 to 50. It works independently of other file managers.
 
-## Build and install
+## Install on Windows 11 x64
 
-Use Windows 11 x64 with File Explorer, Windows PowerShell 5.1 or PowerShell 7, [Git for Windows](https://git-scm.com/download/win) and the [.NET 8 SDK for Windows x64](https://dotnet.microsoft.com/download/dotnet/8.0). The SDK includes the desktop runtime. The scripts use Windows Script Host and Shell COM. Managed machines may restrict these features or unsigned scripts.
+**[Download the Windows installer](https://github.com/tsymyn/recent-work-folders/releases/download/v1.0.0/Recent-Work-Folders-1.0.0-Setup-x64.exe)**
+
+1. Run the downloaded Setup EXE under your normal Windows account. The installer includes the .NET desktop runtime. No developer tools, PowerShell commands or administrator account are required.
+2. Choose whether to start at sign-in, pin the shortcut folder and add the folder creation command. Leave all three checked for the default experience.
+3. Finish setup. The helper starts in the background. Open a fresh Explorer window or search Start for **Recent Work Folders Settings**.
+
+This release is unsigned. Windows may display an unknown-publisher warning. Check the source and SHA-256 on the [release page](https://github.com/tsymyn/recent-work-folders/releases/latest) before installing. The installer targets Windows x64 and requires Windows Script Host COM for shortcuts. Some corporate policies disable this component.
+
+To remove the installer version, close any settings or folder creation dialogs and use **Settings → Apps → Installed apps → Recent Work Folders → Uninstall**. Your work, generated shortcut folder and local preferences stay on disk. If you installed from source, run Disable.ps1 first and keep the old source checkout until setup completes.
+
+## Build from source (optional)
+
+Use Windows 11 x64 with File Explorer, Windows PowerShell 5.1 or PowerShell 7, [Git for Windows](https://git-scm.com/download/win) and the [.NET 10 SDK for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0). The SDK includes the desktop runtime. The scripts use Windows Script Host and Shell COM. Managed machines may restrict these features or unsigned scripts.
 
 In a normal, non-administrator PowerShell window, run the commands below. If you downloaded and extracted the source ZIP, open PowerShell in the folder containing WorkFolders.csproj and skip the first two commands.
 
@@ -49,8 +61,13 @@ Up to 50 folder paths are stored locally in `folders.json`. Window titles are ch
 
 Edit `apps.txt` in the installed folder for foreground app names without .exe. Edit `roots.txt` for additional watched directories, one absolute path per line. These roots only affect the fallback. Avoid overlapping paths. Restart the helper after edits using the update procedure below.
 
-## Update or disable
+## Update or disable a source install
 
 Close settings and folder creation dialogs first. To update, pull the latest source, repeat the publish and check steps, then run `.\Install.ps1` again. Existing preferences and history are retained.
 
 Run `.\Disable.ps1` from the source folder to stop the helper and remove its sign-in, settings, Quick access and menu integrations. If the pin remains, unpin it manually. The installed folder and local history remain for reuse. To fully remove them, review the installation folder for personal files before deleting it. The numbered links are shortcuts to your work.
+
+
+## Build the installer
+
+Use a clean checkout with the .NET 10 SDK and Inno Setup 6.7.4. Run .\Build-Installer.ps1 -Compiler 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' in PowerShell, substituting your compiler location. The resulting EXE is in artifacts. The build bundles a self-contained x64 desktop runtime and its notices. Run the self-test outside artifacts\app to keep generated test files out of the installer.

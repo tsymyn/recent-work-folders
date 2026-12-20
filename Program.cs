@@ -83,6 +83,9 @@ partial class Program
     {
         try
         {
+            if (args.Length == 1 && args[0] == "--setup") { ConfigureShell(true); return; }
+            if (args.Length == 1 && args[0] == "--remove-pin") { ConfigureShell(false); return; }
+            if (args.Length == 1 && args[0] == "--stop") { RequestStop(); return; }
             if (args.Length == 1 && args[0] == "settings") { Settings(); return; }
             if (args.Length == 2 && args[0] == "new") { NamedFolder.Show(Path.GetFullPath(args[1])); return; }
             if (args.Length == 2 && args[0] == "verify-create") { NamedFolder.Create(args[1], "Named folder test"); return; }
@@ -94,6 +97,8 @@ partial class Program
             {
                 SelfTest(); return;
             }
+            using var stop = new EventWaitHandle(false, EventResetMode.ManualReset, StopName);
+            EnsureDefaults();
             apps = new HashSet<string>(File.ReadAllLines(Path.Combine(dir, "apps.txt")), ci);
             if (!File.Exists(config)) File.WriteAllText(config, "5");
             limit = ReadCount();
@@ -110,7 +115,7 @@ partial class Program
             long dirty = 0, nextCheck = 0, nextConfig = 0;
             while (true)
             {
-                Thread.Sleep(300);
+                if (stop.WaitOne(300)) break;
                 long now = Environment.TickCount64;
                 string title = Active();
                 if (now >= nextConfig)
@@ -144,6 +149,7 @@ partial class Program
         catch (Exception e) { Log(e); Environment.ExitCode = 1; }
     }
 }
+
 
 
 
