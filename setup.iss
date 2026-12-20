@@ -28,6 +28,7 @@ Name: "pin"; Description: "Pin Recent Work Folders to Quick access (English Wind
 Name: "menu"; Description: "Add New named folder to Explorer's folder background menu"
 
 [Files]
+Source: "LICENSE"; DestDir: "{app}"; DestName: "Recent-Work-Folders-LICENSE.txt"; Flags: ignoreversion
 Source: "artifacts\app\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Source: "apps.txt"; DestDir: "{app}"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "WorkClock.ico"; DestDir: "{app}"; Flags: ignoreversion

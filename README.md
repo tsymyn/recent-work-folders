@@ -71,3 +71,7 @@ Run `.\Disable.ps1` from the source folder to stop the helper and remove its sig
 ## Build the installer
 
 Use a clean checkout with the .NET 10 SDK and Inno Setup 6.7.4. Run .\Build-Installer.ps1 -Compiler 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' in PowerShell, substituting your compiler location. The resulting EXE is in artifacts. The build bundles a self-contained x64 desktop runtime and its notices. Run the self-test outside artifacts\app to keep generated test files out of the installer.
+
+## License
+
+Recent Work Folders is available under the [MIT License](LICENSE). The bundled .NET runtime and third-party components retain their own licenses and notices.
