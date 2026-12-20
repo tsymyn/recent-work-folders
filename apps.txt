@@ -1,0 +1,34 @@
+Photoshop
+Illustrator
+InDesign
+AfterFX
+Adobe Premiere Pro
+Adobe Media Encoder
+Audition
+Acrobat
+Lightroom
+LightroomClassic
+Bridge
+Animate
+PhotoCraft
+LightCraft
+VectorCraft
+PdfCraft
+PressCanvas
+SolidCraft
+WINWORD
+EXCEL
+POWERPNT
+MSPUB
+VISIO
+OneNote
+notepad
+mspaint
+AffinityPhoto2
+AffinityDesigner2
+AffinityPublisher2
+Resolve
+blender
+BambuStudio
+Code
+explorer
